@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Token ini diambil langsung dari variabel Figma "CareerPath Tokens" */
+  --color-navy: #18324b;
+  --color-teal: #0f8b8d;
+  --color-teal-strong: #0b7476;
+  --color-teal-bg: #e3f3f3;
+  --color-blue: #3d78a8;
+
+  --color-background: #f7f9fa;
+  --color-surface: #ffffff;
+  --color-text: #22313f;
+  --color-border: #d8e1e7;
+  --color-border-strong: #7b8a97;
+
+  --color-success: #1e7a4f;
+  --color-success-bg: #e6f4ec;
+  --color-warning: #9a6200;
+  --color-warning-bg: #fff4dc;
+  --color-danger: #b42318;
+  --color-danger-bg: #fde8e6;
+  --color-neutral-bg: #eef2f5;
+
+  --radius-control: 8px;   /* ASUMSI */
+  --radius-card: 12px;     /* ASUMSI */
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Cincin fokus keyboard 2 px, sesuai papan P00 */
+  :focus-visible {
+    outline: 2px solid var(--color-teal-strong);
+    outline-offset: 2px;
+  }
+}
+
+/* Kelas bantu yang dipakai Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hormati preferensi pengguna: matikan gerak */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
